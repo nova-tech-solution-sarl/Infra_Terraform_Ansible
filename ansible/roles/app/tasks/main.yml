@@ -1,0 +1,42 @@
+- name: Créer le dossier de l'application
+  ansible.builtin.file:
+    path: "{{ app_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Synchroniser les sources
+  ansible.posix.synchronize:
+    src: "{{ playbook_dir }}/../../"
+    dest: "{{ app_dir }}/"
+    delete: true
+    rsync_opts:
+      - "--exclude=.git"
+      - "--exclude=node_modules"
+      - "--exclude=target"
+      - "--exclude=dist"
+      - "--exclude=terraform"
+      - "--exclude=ansible"
+      - "--exclude=.env"
+  notify: Reconstruire et relancer la pile
+
+- name: Déposer le fichier d'environnement
+  ansible.builtin.template:
+    src: env.j2
+    dest: "{{ app_dir }}/.env"
+    mode: "0600"
+  notify: Reconstruire et relancer la pile
+
+- name: Construire et démarrer la pile
+  community.docker.docker_compose_v2:
+    project_src: "{{ app_dir }}"
+    build: always
+    state: present
+
+- name: Vérifier que l'application répond
+  ansible.builtin.uri:
+    url: "http://localhost:{{ traefik_http_port }}/api/hello"
+    status_code: 200
+  register: health
+  retries: 15
+  delay: 5
+  until: health.status == 200

@@ -1,0 +1,9 @@
+- name: Déployer l'application
+  hosts: app
+  roles:
+    - common
+    - security
+    - docker
+    - traefik
+    - app
+    - backup

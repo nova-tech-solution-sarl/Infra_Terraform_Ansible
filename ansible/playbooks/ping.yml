@@ -1,0 +1,5 @@
+- name: Tester la connexion
+  hosts: all
+  tasks:
+    - name: Ping
+      ansible.builtin.ping:

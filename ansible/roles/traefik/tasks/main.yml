@@ -1,0 +1,26 @@
+- name: Créer le réseau Docker partagé
+  community.docker.docker_network:
+    name: "{{ traefik_network }}"
+    state: present
+
+- name: Créer le dossier de Traefik
+  ansible.builtin.file:
+    path: "{{ traefik_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Déposer le fichier Compose de Traefik
+  ansible.builtin.template:
+    src: docker-compose.yml.j2
+    dest: "{{ traefik_dir }}/docker-compose.yml"
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Démarrer Traefik
+  community.docker.docker_compose_v2:
+    project_src: "{{ traefik_dir }}"
+    state: present
+    recreate: auto

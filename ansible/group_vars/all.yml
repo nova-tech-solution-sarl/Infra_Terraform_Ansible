@@ -1,0 +1,20 @@
+app_dir: /opt/infra-terra-ansible
+traefik_http_port: 80
+traefik_version: v3.6
+traefik_network: web
+traefik_dir: /opt/traefik
+
+firewall_allowed_tcp_ports:
+  - "80"
+  - "443"
+
+fail2ban_bantime: 1h
+fail2ban_findtime: 10m
+fail2ban_maxretry: 5
+
+backup_dir: /var/backups/app
+backup_s3_prefix: backups
+backup_db_service: db
+backup_local_retention_days: 7
+backup_hour: "2"
+backup_minute: "30"
