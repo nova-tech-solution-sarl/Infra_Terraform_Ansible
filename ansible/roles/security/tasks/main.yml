@@ -1,6 +1,7 @@
-- name: Installer ufw et fail2ban
+- name: Installer iptables, ufw et fail2ban
   ansible.builtin.apt:
     name:
+      - iptables
       - ufw
       - fail2ban
     state: present

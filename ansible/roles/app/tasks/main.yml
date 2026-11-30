@@ -2,7 +2,9 @@
   ansible.builtin.file:
     path: "{{ app_dir }}"
     state: directory
-    mode: "0755"
+    owner: "{{ deploy_user }}"
+    group: "{{ deploy_group }}"
+    mode: "2775"
 
 - name: Synchroniser les sources
   ansible.posix.synchronize:
@@ -10,6 +12,7 @@
     dest: "{{ app_dir }}/"
     delete: true
     rsync_opts:
+      - "--chown={{ deploy_user }}:{{ deploy_group }}"
       - "--exclude=.git"
       - "--exclude=node_modules"
       - "--exclude=target"
@@ -23,7 +26,9 @@
   ansible.builtin.template:
     src: env.j2
     dest: "{{ app_dir }}/.env"
-    mode: "0600"
+    owner: "{{ deploy_user }}"
+    group: "{{ deploy_group }}"
+    mode: "0640"
   notify: Reconstruire et relancer la pile
 
 - name: Construire et démarrer la pile

@@ -1,3 +1,5 @@
+deploy_user: deploy
+deploy_group: deployers
 app_dir: /opt/infra-terra-ansible
 traefik_http_port: 80
 traefik_version: v3.6

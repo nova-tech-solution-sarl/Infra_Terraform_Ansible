@@ -4,3 +4,7 @@ dist/
 .terraform/
 *.tfstate*
 *.tfvars
+!*.tfvars.example
+.env
+ansible/inventory/hosts.yml
+.terraform.lock.hcl.bak

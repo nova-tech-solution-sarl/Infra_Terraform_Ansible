@@ -32,3 +32,9 @@
     name: docker
     state: started
     enabled: true
+
+- name: Autoriser l'utilisateur de déploiement à utiliser Docker
+  ansible.builtin.user:
+    name: "{{ deploy_user }}"
+    groups: docker
+    append: true

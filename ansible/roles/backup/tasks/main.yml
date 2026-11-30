@@ -8,16 +8,16 @@
   ansible.builtin.file:
     path: "{{ backup_dir }}"
     state: directory
-    owner: root
-    group: root
-    mode: "0700"
+    owner: "{{ deploy_user }}"
+    group: "{{ deploy_group }}"
+    mode: "2770"
 
 - name: Déposer le script de sauvegarde
   ansible.builtin.template:
     src: backup.sh.j2
     dest: /usr/local/bin/backup.sh
     owner: root
-    group: root
+    group: "{{ deploy_group }}"
     mode: "0750"
 
 - name: Planifier la sauvegarde quotidienne
@@ -25,8 +25,8 @@
     name: sauvegarde-quotidienne
     minute: "{{ backup_minute }}"
     hour: "{{ backup_hour }}"
-    user: root
-    job: /usr/local/bin/backup.sh >> /var/log/backup.log 2>&1
+    user: "{{ deploy_user }}"
+    job: /usr/local/bin/backup.sh >> {{ backup_dir }}/backup.log 2>&1
 
 - name: Configurer la rotation du journal de sauvegarde
   ansible.builtin.copy:
@@ -35,7 +35,8 @@
     group: root
     mode: "0644"
     content: |
-      /var/log/backup.log {
+      {{ backup_dir }}/backup.log {
+        su {{ deploy_user }} {{ deploy_group }}
         weekly
         rotate 4
         compress

@@ -1,0 +1,9 @@
+all:
+  children:
+    app:
+      hosts:
+        ${host}:
+          ansible_user: ${ssh_user}
+          ansible_ssh_private_key_file: ${ssh_private_key}
+          s3_bucket: ${s3_bucket}
+          aws_region: ${aws_region}

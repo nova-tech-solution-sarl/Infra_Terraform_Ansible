@@ -2,6 +2,7 @@
   hosts: app
   roles:
     - common
+    - users
     - security
     - docker
     - traefik
